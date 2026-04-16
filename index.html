@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beautiful pastel-themed Breakout Game built with vanilla HTML, CSS, and JavaScript. Break all the bricks with smooth physics and stunning visuals.">
+  <title>Breakout Game ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating background orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="bg-orb orb-4"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header id="game-header">
+      <h1>Breakout Game <span class="sparkle">✨</span></h1>
+      <p class="subtitle">Smash bricks, chase scores, have fun!</p>
+    </header>
+
+    <!-- Controls Bar -->
+    <div id="controls-bar">
+      <div class="control-group">
+        <label for="difficulty-select">Difficulty</label>
+        <select id="difficulty-select">
+          <option value="easy">🌸 Easy</option>
+          <option value="medium" selected>🌼 Medium</option>
+          <option value="hard">🔥 Hard</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="level-display">Level</label>
+        <div id="level-display" class="stat-badge">1</div>
+      </div>
+      <div class="btn-group">
+        <button id="start-btn" class="btn btn-primary">▶ Start</button>
+        <button id="pause-btn" class="btn btn-secondary" disabled>⏸ Pause</button>
+        <button id="restart-btn" class="btn btn-tertiary">↻ Restart</button>
+      </div>
+    </div>
+
+    <!-- Scoreboard -->
+    <div id="scoreboard">
+      <div class="score-item" id="score-container">
+        <span class="score-label">Score</span>
+        <span class="score-value" id="score-display">0</span>
+      </div>
+      <div class="score-item" id="highscore-container">
+        <span class="score-label">High Score</span>
+        <span class="score-value" id="highscore-display">0</span>
+      </div>
+      <div class="score-item" id="lives-container">
+        <span class="score-label">Lives</span>
+        <span class="score-value" id="lives-display">
+          <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+        </span>
+      </div>
+      <div class="score-item" id="combo-container">
+        <span class="score-label">Combo</span>
+        <span class="score-value" id="combo-display">x1</span>
+      </div>
+    </div>
+
+    <!-- Power-up indicators -->
+    <div id="powerup-bar">
+      <div class="powerup-indicator" id="powerup-wide" title="Wide Paddle">
+        <span class="powerup-icon">↔</span>
+        <span class="powerup-timer" id="wide-timer"></span>
+      </div>
+      <div class="powerup-indicator" id="powerup-multi" title="Multi-Ball">
+        <span class="powerup-icon">⚬⚬</span>
+        <span class="powerup-timer" id="multi-timer"></span>
+      </div>
+      <div class="powerup-indicator" id="powerup-slow" title="Slow Motion">
+        <span class="powerup-icon">🐢</span>
+        <span class="powerup-timer" id="slow-timer"></span>
+      </div>
+    </div>
+
+    <!-- Game Canvas -->
+    <div id="canvas-wrapper">
+      <canvas id="game-canvas"></canvas>
+      <!-- Overlay for messages -->
+      <div id="overlay" class="overlay">
+        <div class="overlay-content">
+          <h2 id="overlay-title">Ready?</h2>
+          <p id="overlay-message">Press Start or Space to begin</p>
+          <p class="controls-hint">🎮 Arrow Keys / A-D / Mouse to move paddle</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>Use <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to move · <kbd>Space</kbd> to launch · <kbd>P</kbd> to pause</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
